@@ -16,6 +16,16 @@ If Kaggle is not available in your current channels, install it from `conda-forg
 conda install -y -c conda-forge kaggle
 ```
 
+### Exporting the Conda environment
+
+To create a portable environment file for sharing or reproducing this setup, export the active Conda environment without build strings:
+
+```bash
+conda env export --no-builds > environment.yml
+```
+
+Using `--no-builds` helps make the exported `environment.yml` more portable across platforms and different Conda setups. Commit the file to the repository so collaborators can recreate the same package list.
+
 ## 2. Kaggle Authentication
 
 You must authenticate before downloading competition files.
@@ -33,3 +43,7 @@ python dataset_downloader.py
 ```
 
 This downloads the competition files and datasets into `datasets/download` directory automatically.
+
+```bash
+conda env export --no-builds > environment.yml`
+```
