@@ -5,6 +5,7 @@ from pathlib import Path
 
 from dataset_downloader import BRONZE_FILES, BRONZE_DIR, download_from_kaggle
 from scripts.gold_pipeline import run_gold_pipeline
+from scripts.model_pipeline import run_model_pipeline
 from scripts.silver_pipeline import run_silver_pipeline
 
 
@@ -20,6 +21,7 @@ def parse_args() -> argparse.Namespace:
 	parser.add_argument("--skip-download", action="store_true", help="Skip Kaggle download and use the staged Bronze files.")
 	parser.add_argument("--skip-silver", action="store_true", help="Skip rebuilding the Silver layer.")
 	parser.add_argument("--skip-gold", action="store_true", help="Skip rebuilding the Gold layer.")
+	parser.add_argument("--skip-model", action="store_true", help="Skip training the model and writing the prediction file.")
 	return parser.parse_args()
 
 
@@ -49,6 +51,13 @@ def main() -> None:
 		print(f"  gold_final_v1.csv: {gold_path.relative_to(BASE_DIR)}")
 	else:
 		print("Skipping Gold layer.")
+
+	if not args.skip_model:
+		print("Training model and exporting submission...")
+		submission_path = run_model_pipeline()
+		print(f"  team_syndicate_predictions.csv: {submission_path.relative_to(BASE_DIR)}")
+	else:
+		print("Skipping model and submission export.")
 
 
 if __name__ == "__main__":

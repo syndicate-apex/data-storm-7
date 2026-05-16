@@ -1,6 +1,11 @@
 downloads/
 
 __pycache__/
+outputs/
+!outputs/
+outputs/*
+!outputs/*.sample.csv
+!outputs/README.md
 
 # Large data files (do not commit full files)
 data/bronze/transactions_history_final.csv
