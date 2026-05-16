@@ -59,14 +59,26 @@ What this does:
 - builds the Silver tables from the notebook logic converted into `scripts/silver_pipeline.py`
 - builds the Gold dataset from `scripts/gold_pipeline.py`
 - writes the rebuilt Silver files into `data/silver/`
-- writes the final Gold file to `data/gold/gold_final_v1.csv`
+- writes the model-ready Gold file to `data/gold/gold_final_v1.csv`
 
-### 5. Find the outputs
+### 5. Train and predict
+
+Use the Gold dataset as the model input. The final submission or prediction CSV should be written to `outputs/`, for example:
+
+- `outputs/team_syndicate_predictions.csv`
+
+That keeps the data layers separate:
+
+- `data/gold/` for model-ready features
+- `outputs/` for final predictions and submission files
+
+### 6. Find the outputs
 
 The pipeline outputs are written here:
 
 - `data/silver/`
 - `data/gold/gold_final_v1.csv`
+- `outputs/`
 
 If you need the tracked showcase version of the Gold file, use `data/gold/gold_final_v1.sample.csv`.
 
