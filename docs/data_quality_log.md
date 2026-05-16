@@ -98,3 +98,27 @@ Description:
 
 - Latitude and longitude are zero in 40 rows (first occurrence inclusive).
 - Latitude and longitude are swapped in 200 rows.
+
+## 4. Transaction History; volume and bill have negative values
+
+File: `transactions_history_final.csv`
+
+- **Both** volume and bill are negative:
+
+Reference:
+
+```
+# ((df["Volume_Liters"] < 0) & (df["Total_Bill_Value"] < 0)).sum()
+```
+
+```
+np.int64(4753)
+```
+
+```
+# ((df["Volume_Liters"] < 0) | (df["Total_Bill_Value"] < 0)).sum()
+```
+
+```
+np.int64(4753)
+```
