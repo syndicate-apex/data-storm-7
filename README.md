@@ -1,10 +1,14 @@
 # Data Storm 7.0 - Team Syndicate
 
-This repository contains the Data Storm 7.0 competition work by Team Syndicate.
+This repository contains the Data Storm 7.0 hackathon pipeline for Team Syndicate.
 
-Large generated data files are intentionally excluded from git. The repo keeps small showcase samples under `*.sample.csv`, while the real pipeline outputs are generated locally and ignored by `.gitignore`.
+The original notebook work has been converted into runnable Python scripts under `scripts/`, and `main.py` ties them together into one end-to-end flow.
 
-## 1. Environment Setup
+Large generated files are intentionally excluded from git. The repo keeps small showcase samples under `*.sample.csv`, while the real pipeline outputs are created locally and ignored by `.gitignore`.
+
+## Quick Start
+
+### 1. Set up the environment
 
 Create or activate your Conda environment, then install dependencies:
 
@@ -18,45 +22,55 @@ If Kaggle is not available in your current channels, install it from `conda-forg
 conda install -y -c conda-forge kaggle
 ```
 
-## 2. Kaggle Authentication
+### 2. Log in to Kaggle
 
-You must authenticate before downloading competition files.
+Authenticate before downloading the competition files:
 
 ```bash
 kaggle auth login
 ```
 
-## 3. Download the Competition Data
+### 3. Download the dataset
 
-Run:
+Run the downloader:
 
 ```bash
 python dataset_downloader.py
 ```
 
-This downloads the competition files into `downloads/` and stages the required Bronze CSVs into `data/bronze/`.
+This downloads the competition archive into `downloads/` and stages the required Bronze CSV files into `data/bronze/`.
 
-## 4. Run the Pipeline
+### 4. Run the full pipeline
 
-Build the Silver and Gold layers from the staged Bronze inputs:
+If the Bronze files are already staged, run the pipeline like this:
 
 ```bash
 python main.py --skip-download
 ```
 
-If the Bronze files are missing, simply run:
+If you want the script to download everything first, run:
 
 ```bash
 python main.py
 ```
 
-The pipeline rebuilds the Silver files in `data/silver/` and writes the final Gold file to `data/gold/gold_final_v1.csv`.
+What this does:
 
-The committed sample for that output is `data/gold/gold_final_v1.sample.csv`. The same pattern applies to any large generated CSV that is kept out of git.
+- builds the Silver tables from the notebook logic converted into `scripts/silver_pipeline.py`
+- builds the Gold dataset from `scripts/gold_pipeline.py`
+- writes the rebuilt Silver files into `data/silver/`
+- writes the final Gold file to `data/gold/gold_final_v1.csv`
 
----
+### 5. Find the outputs
 
-### _Exporting the Conda environment_
+The pipeline outputs are written here:
+
+- `data/silver/`
+- `data/gold/gold_final_v1.csv`
+
+If you need the tracked showcase version of the Gold file, use `data/gold/gold_final_v1.sample.csv`.
+
+## Environment export
 
 To create a portable environment file for sharing or reproducing this setup, export the active Conda environment without build strings:
 
