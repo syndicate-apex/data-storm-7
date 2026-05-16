@@ -10,10 +10,25 @@ Large generated files are intentionally excluded from git. The repo keeps small 
 
 ### 1. Set up the environment
 
-Create or activate your Conda environment, then install dependencies:
+Create a new Conda environment or update an existing one, then install dependencies.
+
+To create a fresh environment:
+
+```bash
+conda create -n data-storm-7 python=3.14 -y
+conda activate data-storm-7
+```
+
+If you already have the environment, update it from the project file:
 
 ```bash
 conda env update -f environment.yml --prune
+```
+
+If you want to create the environment directly from `environment.yml`, use:
+
+```bash
+conda env create -f environment.yml
 ```
 
 If Kaggle is not available in your current channels, install it from `conda-forge`:
