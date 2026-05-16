@@ -1,0 +1,1 @@
+# gold_final_v1.csv (sample)\n\nThis file contains the first 100 lines only as a sample.\nThe full Gold file is large and intentionally not stored in the git repository. To regenerate the full Gold file, run python main.py after staging the Bronze inputs or place the full file into data/gold/ from the backup.\n

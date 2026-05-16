@@ -2,3 +2,4 @@ downloads/
 
 __pycache__/
 
+# Large data files (do not commit full files)\ndata/bronze/transactions_history_final.csv\ndata/gold/gold_final_v1.csv\n

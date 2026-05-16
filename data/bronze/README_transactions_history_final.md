@@ -1,0 +1,1 @@
+# transactions_history_final.csv (sample)\n\nThis file contains the first 100 lines only as a sample.\nTo recreate the full file, run python dataset_downloader.py to download the raw data and then re-run the pipeline or copy the full file into data/bronze/.\n
