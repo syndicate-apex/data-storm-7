@@ -32,7 +32,23 @@ Run:
 python dataset_downloader.py
 ```
 
-This downloads the competition files and datasets into `datasets/download` directory automatically.
+This downloads the competition files into `downloads/` and stages the required Bronze CSVs into `data/bronze/`.
+
+## 4. Run the Pipeline
+
+Build the Silver and Gold layers from the staged Bronze inputs:
+
+```bash
+python main.py --skip-download
+```
+
+If the Bronze files are missing, simply run:
+
+```bash
+python main.py
+```
+
+The pipeline rebuilds the Silver files in `data/silver/` and writes the final Gold file to `data/gold/gold_final_v1.csv`.
 
 ---
 
