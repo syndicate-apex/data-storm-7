@@ -58,3 +58,18 @@ Outlet_ID	Outlet_Size	Cooler_Count	Outlet_Type
 19972	OUT_19973	NaN	2	Bakery
 196 rows × 4 columns
 ```
+
+## 3. Outlet coordinates; duplicate coordinates(0, 0)
+
+File: `outlet_coordinates.csv`
+
+- Multiple outlets have the same coordinate: 0, 0:
+
+Reference:
+
+```
+Outlet_ID    39
+Latitude     39
+Longitude    39
+dtype: int64
+```
