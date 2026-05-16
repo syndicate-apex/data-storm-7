@@ -1,9 +1,0 @@
-outlet_master:
-['Outlet_ID', 'Outlet_Size', 'Cooler_Count', 'Outlet_Type']
-
-outlet_coordinates:
-['Outlet_ID', 'Latitude', 'Longitude', 'Coordinates_Missing']
-
-transactions_history:
-['Outlet_ID', 'Year', 'Month', 'Distributor_ID', 'Volume_Liters', 'Total_Bill_Value',
-SKU_ID',]
