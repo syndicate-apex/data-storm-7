@@ -1,1 +1,4 @@
-datasets/
+downloads/
+
+__pycache__/
+
