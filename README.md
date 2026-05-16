@@ -2,6 +2,8 @@
 
 This repository contains the Data Storm 7.0 competition work by Team Syndicate.
 
+Large generated data files are intentionally excluded from git. The repo keeps small showcase samples under `*.sample.csv`, while the real pipeline outputs are generated locally and ignored by `.gitignore`.
+
 ## 1. Environment Setup
 
 Create or activate your Conda environment, then install dependencies:
@@ -49,6 +51,8 @@ python main.py
 ```
 
 The pipeline rebuilds the Silver files in `data/silver/` and writes the final Gold file to `data/gold/gold_final_v1.csv`.
+
+The committed sample for that output is `data/gold/gold_final_v1.sample.csv`. The same pattern applies to any large generated CSV that is kept out of git.
 
 ---
 

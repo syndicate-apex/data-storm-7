@@ -1,1 +1,5 @@
-# gold_final_v1.csv (sample)\n\nThis file contains the first 100 lines only as a sample.\nThe full Gold file is large and intentionally not stored in the git repository. To regenerate the full Gold file, run python main.py after staging the Bronze inputs or place the full file into data/gold/ from the backup.\n
+# gold_final_v1.sample.csv (sample)
+
+This file contains the first 100 lines only as a sample.
+The full Gold file is generated at `data/gold/gold_final_v1.csv` by the pipeline and is intentionally ignored by git.
+To regenerate the full file, run `python main.py` after staging the Bronze inputs or restore it from the backup.
