@@ -1,1 +1,17 @@
-datasets/
+downloads/
+
+__pycache__/
+outputs/
+!outputs/
+outputs/*
+!outputs/*.sample.csv
+!outputs/README.md
+
+# Large data files (do not commit full files)
+data/bronze/transactions_history_final.csv
+data/gold/gold_final_v1.csv
+data/gold/gold_benchmark_enhanced_v2.csv
+data/gold/gold_peer_cluster_enhanced_v1.csv
+notebooks/data_understanding_152.ipynb
+data/silver/outlets-coordinates-transactions.csv
+data/silver/final_merged_dataset.csv
